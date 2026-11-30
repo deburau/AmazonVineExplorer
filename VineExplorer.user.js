@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Amazon Vine Explorer
 // @namespace    https://github.com/deburau/AmazonVineExplorer
-// @version      0.18.0.2
+// @version      0.18.0.3
 // @updateURL    https://raw.githubusercontent.com/deburau/AmazonVineExplorer/main/VineExplorer.user.js
 // @downloadURL  https://raw.githubusercontent.com/deburau/AmazonVineExplorer/main/VineExplorer.user.js
 // @supportURL   https://github.com/deburau/AmazonVineExplorer/issues
@@ -2443,6 +2443,24 @@ font-weight: bold;
   vertical-align: middle;
 }
 
+/* The last cell holds the button that changes the keyword. */
+.ave-keyword-list-wrapper > table td:last-child {
+  width: 25px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.ave-icon-edit {
+  font-style: normal;
+}
+
+/* The input replaces the text of the keyword while the keyword is changed. */
+.ave-keyword-edit {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 2px 4px;
+}
+
 .ave-keyword-list-wrapper > table tr:nth-child(even) {
   background-color: #dddddd;
 }
@@ -3325,7 +3343,83 @@ function createSettingsKeywordsTableElement(dat, index, entry) {
     const _tableRow_td2 = document.createElement('td');
     _tableRow_td2.innerText = entry;
     _tableRow.appendChild(_tableRow_td2);
+    // NOTE: The button that changes the keyword stands behind the keyword, so
+    // that the first cell keeps the button that deletes it.
+    const _tableRow_td3 = document.createElement('td');
+    const _tableRow_td3_button = document.createElement('button');
+    _tableRow_td3_button.innerHTML = `<i class="ave-icon-edit">&#x270E;</i>`;
+    _tableRow_td3_button.setAttribute('ave-data-keyword', entry);
+    _tableRow_td3_button.addEventListener('click', () => {
+        editSettingsKeywordsTableElement(dat, index, entry, _tableRow_td2);
+    });
+    _tableRow_td3.appendChild(_tableRow_td3_button);
+    _tableRow.appendChild(_tableRow_td3);
     return _tableRow;
+}
+
+/**
+ * Replaces the keyword of a row of the keyword list with an input, so that the
+ * keyword can be changed without deleting it and typing it again.
+ *
+ * Enter and a click outside the input store the keyword, Escape cancels the
+ * change. The keyword is prepared like a keyword that is typed into the textarea
+ * of the setting: the abbreviations of the conditions are replaced by the full
+ * words and the name of a category is completed (see
+ * aveExpandKeywordAbbreviations() and aveExpandCategoryNames()). An empty
+ * keyword and a keyword that is already in the list are removed, so that the
+ * list has no empty and no doubled entries.
+ *
+ * @param {object} dat The definition of the setting
+ * @param {number} index The index of the keyword in the list
+ * @param {string} entry The keyword that is changed
+ * @param {Element} cell The cell of the row that shows the keyword
+ */
+function editSettingsKeywordsTableElement(dat, index, entry, cell) {
+    const _input = document.createElement('input');
+    _input.setAttribute('type', 'text');
+    _input.classList.add('ave-keyword-edit');
+    _input.value = entry;
+    let _done = false;
+
+    const _store = async () => {
+        if (_done) return;
+        _done = true;
+        let _key = _input.value.trim();
+        if (_key.length > 0) {
+            _key = aveExpandKeywordAbbreviations(_key);
+            // NOTE: The names of the categories are only loaded if the keyword
+            // really has a condition for a category (see the textarea of the
+            // setting).
+            const _hasCategory = [..._key.matchAll(/\b([a-z]+)\s*[=!<>]/gi)].some((match) => aveIsConditionWord(match[1], 'category'));
+            if (_hasCategory) _key = aveExpandCategoryNames(_key, await aveGetCategoryNames());
+        }
+        if (_key.length === 0 || SETTINGS[dat.key].some((_entry, _index) => _index !== index && _entry === _key)) {
+            SETTINGS[dat.key].splice(index, 1);
+        } else {
+            SETTINGS[dat.key][index] = _key;
+        }
+        SETTINGS.save();
+        updateSettingsKeywordsList(dat);
+    };
+
+    _input.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+            event.preventDefault();
+            _store();
+        } else if (event.key === 'Escape') {
+            event.preventDefault();
+            _done = true;
+            updateSettingsKeywordsList(dat);
+        }
+    });
+    // NOTE: A click outside the input stores the keyword as well, like the
+    // textarea of the setting does it.
+    _input.addEventListener('blur', () => _store());
+
+    cell.innerText = '';
+    cell.appendChild(_input);
+    _input.focus();
+    _input.select();
 }
 
 /**
