@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Amazon Vine Explorer
 // @namespace    https://github.com/deburau/AmazonVineExplorer
-// @version      0.18.0.3
+// @version      0.18.0.4
 // @updateURL    https://raw.githubusercontent.com/deburau/AmazonVineExplorer/main/VineExplorer.user.js
 // @downloadURL  https://raw.githubusercontent.com/deburau/AmazonVineExplorer/main/VineExplorer.user.js
 // @supportURL   https://github.com/deburau/AmazonVineExplorer/issues
@@ -2437,21 +2437,21 @@ font-weight: bold;
   padding: 8px;
 }
 
-.ave-keyword-list-wrapper > table td:first-child {
+/* The first cell holds the button that changes the keyword, the second cell the
+   button that deletes it. */
+.ave-keyword-list-wrapper > table td:first-child,
+.ave-keyword-list-wrapper > table td:nth-child(2) {
   width: 25px;
   text-align: center;
   vertical-align: middle;
 }
 
-/* The last cell holds the button that changes the keyword. */
-.ave-keyword-list-wrapper > table td:last-child {
-  width: 25px;
-  text-align: center;
-  vertical-align: middle;
-}
-
+/* NOTE: The pencil is a character and not an icon of Amazon, so its size has to
+   be set like the size of the icon that deletes the keyword. */
 .ave-icon-edit {
   font-style: normal;
+  font-size: 18px;
+  line-height: 1;
 }
 
 /* The input replaces the text of the keyword while the keyword is changed. */
@@ -3325,11 +3325,25 @@ function setCategorySelected(dat, id, selected) {
 function createSettingsKeywordsTableElement(dat, index, entry) {
     const _tableRow = document.createElement('tr');
     _tableRow.setAttribute('index', index);
-    const _tableRow_td1 = document.createElement('td');
-    const _tableRow_td1_button = document.createElement('button');
-    _tableRow_td1_button.innerHTML = `<i class="a-icon a-icon-close"></i>`;
-    _tableRow_td1_button.setAttribute('ave-data-keyword', entry);
-    _tableRow_td1_button.addEventListener('click', (elm, ev) => {
+    const _tableRow_td_keyword = document.createElement('td');
+    _tableRow_td_keyword.innerText = entry;
+
+    // The first cell holds the button that changes the keyword.
+    const _tableRow_td_edit = document.createElement('td');
+    const _tableRow_td_edit_button = document.createElement('button');
+    _tableRow_td_edit_button.innerHTML = `<i class="ave-icon-edit">&#x270E;</i>`;
+    _tableRow_td_edit_button.setAttribute('ave-data-keyword', entry);
+    _tableRow_td_edit_button.addEventListener('click', () => {
+        editSettingsKeywordsTableElement(dat, index, entry, _tableRow_td_keyword);
+    });
+    _tableRow_td_edit.appendChild(_tableRow_td_edit_button);
+
+    // The second cell holds the button that deletes the keyword.
+    const _tableRow_td_delete = document.createElement('td');
+    const _tableRow_td_delete_button = document.createElement('button');
+    _tableRow_td_delete_button.innerHTML = `<i class="a-icon a-icon-close"></i>`;
+    _tableRow_td_delete_button.setAttribute('ave-data-keyword', entry);
+    _tableRow_td_delete_button.addEventListener('click', (elm, ev) => {
         SETTINGS[dat.key].splice(index, 1);
         SETTINGS.save();
         const _table = document.getElementById(dat.key);
@@ -3338,22 +3352,11 @@ function createSettingsKeywordsTableElement(dat, index, entry) {
             _table.appendChild(createSettingsKeywordsTableElement(dat, i, SETTINGS[dat.key][i]));
         }
     });
-    _tableRow_td1.appendChild(_tableRow_td1_button);
-    _tableRow.appendChild(_tableRow_td1);
-    const _tableRow_td2 = document.createElement('td');
-    _tableRow_td2.innerText = entry;
-    _tableRow.appendChild(_tableRow_td2);
-    // NOTE: The button that changes the keyword stands behind the keyword, so
-    // that the first cell keeps the button that deletes it.
-    const _tableRow_td3 = document.createElement('td');
-    const _tableRow_td3_button = document.createElement('button');
-    _tableRow_td3_button.innerHTML = `<i class="ave-icon-edit">&#x270E;</i>`;
-    _tableRow_td3_button.setAttribute('ave-data-keyword', entry);
-    _tableRow_td3_button.addEventListener('click', () => {
-        editSettingsKeywordsTableElement(dat, index, entry, _tableRow_td2);
-    });
-    _tableRow_td3.appendChild(_tableRow_td3_button);
-    _tableRow.appendChild(_tableRow_td3);
+    _tableRow_td_delete.appendChild(_tableRow_td_delete_button);
+
+    _tableRow.appendChild(_tableRow_td_edit);
+    _tableRow.appendChild(_tableRow_td_delete);
+    _tableRow.appendChild(_tableRow_td_keyword);
     return _tableRow;
 }
 

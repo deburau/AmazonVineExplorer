@@ -195,10 +195,12 @@ function build(keywords) {
         rows: () => {
             const _tbody = _dom.document.getElementById(KEY);
             return findElements(_tbody, 'TR').map((row) => ({
-                text: row.children[1].innerText,
+                // Die erste Zelle enthaelt den Stift (Bearbeiten), die zweite den
+                // Loeschen-Knopf und die dritte das Keyword.
+                text: row.children[2].innerText,
                 // Der Loeschen-Knopf arbeitet mit dem Feld index der Zeile.
                 index: row.getAttribute('index'),
-                button: row.children[0].children[0].getAttribute('ave-data-keyword')
+                button: row.children[1].children[0].getAttribute('ave-data-keyword')
             }));
         },
         // Der Handler des Eingabefeldes wird mit einem Ereignis aufgerufen.
