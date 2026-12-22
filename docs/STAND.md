@@ -7,8 +7,8 @@ nicht verloren geht. Bei Fragen zuerst hier und in `git log` nachschauen.
 
 | Punkt | Stand |
 |---|---|
-| Branch | `dev-0.19.0` (gepusht, aus `main` angelegt) |
-| Version im User-Script | `0.19.0` (Release, auf `dev-0.19.0` vorbereitet) |
+| Branch | `dev-0.20.0` (gepusht, aus `main` angelegt) |
+| Version im User-Script | `0.19.0.1` (in Entwicklung, Release 0.20.0 vorbereitet) |
 | Letztes Release | **0.19.0** (auf `main`, veröffentlicht, Merge-Commit `3890b2a`, Release-Commit `72b2630`) |
 | Lint / Formatierung | 0 Errors, 0 Warnings (`npm run check`) |
 | Verifikationen | alle 21 erfolgreich (`npm run verify`) |
