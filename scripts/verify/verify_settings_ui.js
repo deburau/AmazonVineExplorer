@@ -219,7 +219,27 @@ function run(code, names) {
     return { results: _results, log };
 }
 
-const OLD_NAMES = ['createSettingsMenuElement', 'createSettingsKeywordsTableElement'];
+// NOTE: The baseline was moved to the release 0.19.0, because the keyword list
+// got the button that changes a keyword. The settings menu of that release is
+// split into the functions of the single setting types, so the old names have to
+// name the same functions as the new ones.
+const OLD_NAMES = [
+    'createSettingsMenuElement',
+    'createSettingsKeywordsTableElement',
+    'createSettingsBoolElement',
+    'createSettingsPasswordElement',
+    'createSettingsUrlElement',
+    'createSettingsNumberElement',
+    'createSettingsButtonElement',
+    'createSettingsColorElement',
+    'createSettingsSelectElement',
+    'createSettingsTitleElement',
+    'createSettingsKeywordsElement',
+    'createSettingsKeywordsList',
+    'updateSettingsKeywordsList',
+    'createSettingsItemRight',
+    'createSettingsItemLeft'
+];
 const NEW_NAMES = [
     'createSettingsMenuElement',
     'createSettingsKeywordsTableElement',
