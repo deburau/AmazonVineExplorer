@@ -36,7 +36,9 @@ function readBaselines() {
 
 /** Schreibt die Baseline-Dateien. */
 function writeBaselines(baselines) {
-    fs.writeFileSync(BASELINE_FILE, JSON.stringify(baselines, null, 2) + '\n');
+    // NOTE: The project style is four spaces (see .prettierrc), so the file keeps
+    // the formatting that `npm run check` expects.
+    fs.writeFileSync(BASELINE_FILE, JSON.stringify(baselines, null, 4) + '\n');
 }
 
 /** Liefert den aktuellen Git-Stand (SHA). */
