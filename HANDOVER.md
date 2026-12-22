@@ -10,7 +10,7 @@ reicht ein `git clone` – der Stand ist danach identisch.
 ```bash
 git clone https://github.com/deburau/AmazonVineExplorer.git
 cd AmazonVineExplorer
-git checkout dev-0.19.0          # der Arbeits-Branch
+git checkout dev-0.20.0          # der Arbeits-Branch
 npm install                       # nur für ESLint nötig (node_modules ist ignoriert)
 ```
 
@@ -60,7 +60,8 @@ Beim ersten Push nach dem Wechsel fragt Git nach Benutzername und Passwort:
 
 | Branch | Zweck | Push erlaubt? |
 |---|---|---|
-| `dev-0.19.0` | aktuelle Entwicklung | **ja**, ohne Nachfrage |
+| `dev-0.20.0` | aktuelle Entwicklung | **ja**, ohne Nachfrage |
+| `dev-0.19.0` | Entwicklungsstand von Release 0.19.0 | nach Absprache |
 | `dev-0.18.0` | Entwicklungsstand von Release 0.18.0 | nach Absprache |
 | `dev-0.17.0` | Entwicklungsstand von Release 0.17.0 | nach Absprache |
 | `dev-0.16.0` | Entwicklungsstand von Release 0.16.0 | nach Absprache |
@@ -69,7 +70,7 @@ Beim ersten Push nach dem Wechsel fragt Git nach Benutzername und Passwort:
 | `dev-0.13.0` | Entwicklungsstand von Release 0.13.0 | nach Absprache |
 | `main` | veröffentlichte Version für die Nutzer | **nur auf ausdrückliche Anforderung** |
 
-`main` ist auf `e0a9439` (Release 0.18.0) und **darf nicht** angefasst werden,
+`main` ist auf `5eb745a` (Release 0.19.0) und **darf nicht** angefasst werden,
 solange das nicht ausdrücklich vereinbart wurde.
 
 Die alten Entwicklungs- und Release-Branches `dev-0.11.19` … `dev-0.11.31a` und
@@ -182,7 +183,7 @@ Das Userscript wird **nicht** aus dem Repo installiert, sondern aus dem Raw-Link
 Branches, in dem entwickelt wird:
 
 ```
-https://raw.githubusercontent.com/deburau/AmazonVineExplorer/dev-0.19.0/VineExplorer.user.js
+https://raw.githubusercontent.com/deburau/AmazonVineExplorer/dev-0.20.0/VineExplorer.user.js
 ```
 
 > Der `@updateURL` im Script zeigt bewusst auf `main`. Das Script aktualisiert sich
@@ -210,7 +211,7 @@ füllt sie dann mit ~36 Produkten der ersten Seite).
 
 ## 5. Empfohlene Reihenfolge auf dem neuen System
 
-1. `git clone` + `git checkout dev-0.19.0` + `npm install`
+1. `git clone` + `git checkout dev-0.20.0` + `npm install`
 2. `npx eslint .` → muss ohne Ausgabe durchlaufen
 3. `git log --oneline -1` → der letzte Commit des Branches
 4. pi installieren + Modell/Key konfigurieren
@@ -320,8 +321,8 @@ bleiben davon unberührt, weil `exclude` nur unversionierte Dateien betrifft.
 
 | Punkt | Stand |
 |---|---|
-| Branch | `dev-0.19.0` |
-| Version | `0.18.0.1` |
-| `main` | enthält das Release 0.18.0 (Merge-Commit `e0a9439`) |
+| Branch | `dev-0.20.0` |
+| Version | `0.19.0.1` |
+| `main` | enthält das Release 0.19.0 (Merge-Commit `3890b2a`) |
 | Arbeitsverzeichnis | sauber, keine offenen Änderungen |
 | Tests | manuell (Browser) für das Verhalten, `npm run verify` für die Refactorings |
