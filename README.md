@@ -83,6 +83,11 @@ only the products that were just added to the database are checked by the keywor
 
 ## Changelog Deburau
 
+##### [2026-11-30] - Version 0.19.0
+
+* New: a word of a keyword or of the search bar can be excluded with a minus in front of it. `toaster -defekt` matches a toaster only if the description does **not** contain "defekt", `teekanne -"mit deckel"` does the same for a verbatim string and `toaster -/defekt|kaputt/i` for a regular expression. A keyword or a search that only has such words is not run, because it would match almost every product.
+* New: a keyword of the list in the settings can be changed with the pencil button in the first column of its row. The keyword becomes an input, Enter and a click outside store the change, Escape cancels it. The changed keyword is prepared like a new keyword (the abbreviations of the conditions are replaced by the full words and the name of a category is completed). A keyword that is emptied or that already exists is removed from the list.
+
 ##### [2026-11-08] - Version 0.18.0
 
 * Fix: the details of a product open when a desktop notification is clicked. In Brave the window with the details mostly did not come up at all: the markup of the hidden "More details" button, which the script presses for a notification and for a share link, was incomplete (a part of its `class` attribute was missing), so the browser had to repair the tag by itself. The button is complete again and the script waits a second until it presses it.
